@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Premium Ceramic Shop Color System */
+    --background: 47 86% 94%;        /* #fefae0 - Cream */
+    --foreground: 96 42% 15%;        /* #283618 - Deep Forest Green */
+
+    --card: 47 86% 97%;
+    --card-foreground: 96 42% 15%;
+
+    --popover: 47 86% 97%;
+    --popover-foreground: 96 42% 15%;
+
+    --primary: 73 29% 31%;           /* #606c38 - Dark Olive Green */
+    --primary-foreground: 47 86% 94%;
+
+    --secondary: 36 62% 61%;         /* #dda15e - Warm Gold */
+    --secondary-foreground: 96 42% 15%;
+
+    --accent: 28 65% 45%;            /* #bc6c25 - Terracotta */
+    --accent-foreground: 47 86% 94%;
+
+    --muted: 47 50% 88%;
+    --muted-foreground: 96 30% 35%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 47 86% 94%;
+
+    --border: 47 40% 85%;
+    --input: 47 40% 90%;
+    --ring: 73 29% 31%;
+
+    --radius: 0.75rem;
+
+    /* Premium Effects */
+    --glass-bg: 47 86% 97% / 0.7;
+    --glass-border: 47 40% 85% / 0.3;
+    --shadow-premium: 0 20px 50px -12px rgb(96 108 56 / 0.15);
+    --shadow-elegant: 0 10px 30px -10px rgb(96 108 56 / 0.12);
+    --shadow-subtle: 0 4px 12px -4px rgb(96 108 56 / 0.08);
+    
+    /* Gradients - Solid colors only, using opacity for depth */
+    --gradient-primary: hsl(73 29% 31%);
+    --gradient-secondary: hsl(36 62% 61%);
+    --gradient-hero: hsl(73 29% 31%);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Sidebar */
+    --sidebar-background: 73 29% 28%;
+    --sidebar-foreground: 47 86% 94%;
+    --sidebar-primary: 36 62% 61%;
+    --sidebar-primary-foreground: 96 42% 15%;
+    --sidebar-accent: 73 29% 35%;
+    --sidebar-accent-foreground: 47 86% 94%;
+    --sidebar-border: 73 20% 25%;
+    --sidebar-ring: 36 62% 61%;
+  }
+
+  .dark {
+    --background: 96 42% 12%;
+    --foreground: 47 86% 94%;
+
+    --card: 96 42% 15%;
+    --card-foreground: 47 86% 94%;
+
+    --popover: 96 42% 15%;
+    --popover-foreground: 47 86% 94%;
+
+    --primary: 73 29% 45%;
+    --primary-foreground: 96 42% 10%;
+
+    --secondary: 36 62% 55%;
+    --secondary-foreground: 96 42% 10%;
+
+    --accent: 28 65% 50%;
+    --accent-foreground: 47 86% 94%;
+
+    --muted: 96 30% 20%;
+    --muted-foreground: 47 50% 70%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 47 86% 94%;
+
+    --border: 96 30% 25%;
+    --input: 96 30% 22%;
+    --ring: 73 29% 45%;
+
+    --glass-bg: 96 42% 15% / 0.7;
+    --glass-border: 96 30% 30% / 0.3;
+    --shadow-premium: 0 20px 50px -12px rgb(0 0 0 / 0.3);
+    --shadow-elegant: 0 10px 30px -10px rgb(0 0 0 / 0.25);
+    --shadow-subtle: 0 4px 12px -4px rgb(0 0 0 / 0.2);
+
+    --sidebar-background: 96 42% 10%;
+    --sidebar-foreground: 47 86% 94%;
+    --sidebar-primary: 36 62% 61%;
+    --sidebar-primary-foreground: 96 42% 10%;
+    --sidebar-accent: 96 35% 18%;
+    --sidebar-accent-foreground: 47 86% 94%;
+    --sidebar-border: 96 30% 15%;
+    --sidebar-ring: 36 62% 61%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  /* Glass Effects */
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-sidebar {
+    background: hsl(var(--sidebar-background) / 0.95);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Shadows */
+  .shadow-premium {
+    box-shadow: var(--shadow-premium);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Solid Backgrounds */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  /* Print Styles */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    
+    .print-only {
+      display: block !important;
+    }
+  }
+}
+
